@@ -1,0 +1,77 @@
+<div class="component-container">
+  <div class="component-header">
+    <span class="header-emoji">🛒</span>
+    <h2>Realizar Pedido</h2>
+    <p class="subtitle">Haz tu pedido y lo entregamos a domicilio</p>
+  </div>
+
+  <div class="action-buttons">
+    <button class="btn btn-primary" (click)="toggleForm()">
+      {{ showForm ? '✕ Cerrar Formulario' : '📦 Realizar Pedido' }}
+    </button>
+  </div>
+
+  <div class="steps-container">
+    <div class="step-card">
+      <span class="step-number">1</span>
+      <span class="step-icon">🔍</span>
+      <h4>Elige Productos</h4>
+      <p>Selecciona del catálogo</p>
+    </div>
+    <div class="step-card">
+      <span class="step-number">2</span>
+      <span class="step-icon">📝</span>
+      <h4>Completa Datos</h4>
+      <p>Nombre, dirección y cantidad</p>
+    </div>
+    <div class="step-card">
+      <span class="step-number">3</span>
+      <span class="step-icon">🚚</span>
+      <h4>Recibe en Casa</h4>
+      <p>Entrega en 24-48 horas</p>
+    </div>
+  </div>
+
+  @if (showForm) {
+    <div class="form-container slide-in">
+      <h3>📦 Formulario de Pedido</h3>
+      <form (ngSubmit)="submitForm()" #pedidoForm="ngForm">
+        <div class="form-group">
+          <label for="pedido-nombre">Nombre completo</label>
+          <input type="text" id="pedido-nombre" [(ngModel)]="form.nombre" name="nombre" placeholder="Tu nombre..." required>
+        </div>
+        <div class="form-group">
+          <label for="pedido-email">Email</label>
+          <input type="email" id="pedido-email" [(ngModel)]="form.email" name="email" placeholder="tu@email.com" required>
+        </div>
+        <div class="form-group">
+          <label for="pedido-producto">Producto</label>
+          <select id="pedido-producto" [(ngModel)]="form.producto" name="producto" required>
+            <option value="" disabled>Selecciona un producto...</option>
+            @for (prod of productos; track prod.valor) {
+              <option [value]="prod.valor">{{ prod.nombre }}</option>
+            }
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="pedido-cantidad">Cantidad</label>
+          <input type="number" id="pedido-cantidad" [(ngModel)]="form.cantidad" name="cantidad" min="1" max="50" required>
+        </div>
+        <div class="form-group">
+          <label for="pedido-direccion">Dirección de entrega</label>
+          <textarea id="pedido-direccion" [(ngModel)]="form.direccion" name="direccion" rows="2" placeholder="Calle, número, ciudad..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="pedido-notas">Notas adicionales (opcional)</label>
+          <textarea id="pedido-notas" [(ngModel)]="form.notas" name="notas" rows="2" placeholder="Instrucciones especiales..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-submit" [disabled]="!pedidoForm.valid">
+          ✅ Confirmar Pedido
+        </button>
+      </form>
+      @if (formSubmitted) {
+        <div class="success-msg">✅ ¡Pedido confirmado! Te contactaremos pronto.</div>
+      }
+    </div>
+  }
+</div>

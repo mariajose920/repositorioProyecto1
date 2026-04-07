@@ -1,0 +1,64 @@
+<div class="component-container">
+  <div class="component-header">
+    <span class="header-emoji">📝</span>
+    <h2>Formulario de Quejas</h2>
+    <p class="subtitle">Cuéntanos tu experiencia, estamos para mejorar</p>
+  </div>
+
+  <div class="form-container fade-in">
+    <form (ngSubmit)="submitQueja()" #quejaForm="ngForm">
+      
+      <!-- Campo Nombre -->
+      <div class="form-group">
+        <label for="queja-nombre">Nombre completo</label>
+        <input 
+          type="text" 
+          id="queja-nombre" 
+          name="nombre" 
+          [(ngModel)]="form.nombre" 
+          #nombre="ngModel"
+          placeholder="Tu nombre..." 
+          required
+        >
+        <!-- Mensaje de Validación Personalizado -->
+        <div class="error-msg" *ngIf="nombre.invalid && (nombre.dirty || nombre.touched)">
+          ⚠️ Recuerda agregar tu nombre
+        </div>
+      </div>
+
+      <!-- Campo Motivo -->
+      <div class="form-group">
+        <label for="queja-motivo">Motivo de la queja</label>
+        <select id="queja-motivo" name="motivo" [(ngModel)]="form.motivo">
+          <option *ngFor="let m of motivos" [value]="m">{{ m }}</option>
+        </select>
+      </div>
+
+      <!-- Campo Comentario -->
+      <div class="form-group">
+        <label for="queja-comentario">Comentario / Queja</label>
+        <textarea 
+          id="queja-comentario" 
+          name="comentario" 
+          [(ngModel)]="form.comentario" 
+          #comentario="ngModel"
+          rows="5" 
+          placeholder="Escribe tu comentario aquí..." 
+          required
+        ></textarea>
+        <!-- Mensaje de Validación Personalizado -->
+        <div class="error-msg" *ngIf="comentario.invalid && (comentario.dirty || comentario.touched)">
+          ⚠️ Recuerda agregar tu comentario
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-submit" [disabled]="!quejaForm.valid">
+        🚀 Enviar Queja
+      </button>
+    </form>
+
+    <div class="success-msg" *ngIf="formSubmitted">
+      ✅ ¡Tu queja ha sido recibida! Trabajaremos en mejorar para ti.
+    </div>
+  </div>
+</div>

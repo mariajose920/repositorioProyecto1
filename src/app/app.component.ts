@@ -1,11 +1,24 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { FrutasComponent } from './components/frutas/frutas.component';
+import { VerdurasComponent } from './components/verduras/verduras.component';
+import { FrutosSecosComponent } from './components/frutos-secos/frutos-secos.component';
+import { ContactoComponent } from './components/contacto/contacto.component';
+import { HacerPedidoComponent } from './components/hacer-pedido/hacer-pedido.component';
+import { QuejasComponent } from './components/quejas/quejas.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [
+    FrutasComponent,
+    VerdurasComponent,
+    FrutosSecosComponent,
+    ContactoComponent,
+    HacerPedidoComponent,
+    QuejasComponent
+  ],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrls: ['./app.component.css']
 })
 export class AppComponent {
   title = 'proyecto1';

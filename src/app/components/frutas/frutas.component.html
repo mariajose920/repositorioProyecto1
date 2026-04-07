@@ -1,0 +1,64 @@
+<div class="component-container">
+  <div class="component-header">
+    <span class="header-emoji">🍎</span>
+    <h2>Frutas Frescas</h2>
+    <p class="subtitle">Selección premium de frutas de temporada</p>
+  </div>
+
+  <div class="action-buttons">
+    <button class="btn btn-primary" (click)="toggleCatalog()">
+      {{ showCatalog ? '✕ Cerrar Catálogo' : '🛒 Ver Catálogo' }}
+    </button>
+    <button class="btn btn-secondary" (click)="toggleForm()">
+      {{ showForm ? '✕ Cerrar Formulario' : '📋 Solicitar Presupuesto' }}
+    </button>
+  </div>
+
+  @if (showForm) {
+    <div class="form-container slide-in">
+      <h3>📋 Solicitar Presupuesto de Frutas</h3>
+      <form (ngSubmit)="submitForm()" #frutasForm="ngForm">
+        <div class="form-group">
+          <label for="frutas-nombre">Nombre completo</label>
+          <input type="text" id="frutas-nombre" [(ngModel)]="form.nombre" name="nombre" placeholder="Tu nombre..." required>
+        </div>
+        <div class="form-group">
+          <label for="frutas-email">Email</label>
+          <input type="email" id="frutas-email" [(ngModel)]="form.email" name="email" placeholder="tu@email.com" required>
+        </div>
+        <div class="form-group">
+          <label for="frutas-select">Frutas favoritas</label>
+          <select id="frutas-select" multiple (change)="onFrutaSelect($event)" required>
+            @for (fruta of frutas; track fruta.nombre) {
+              <option [value]="fruta.nombre">{{ fruta.emoji }} {{ fruta.nombre }}</option>
+            }
+          </select>
+          <span class="hint">Mantén Ctrl para seleccionar varias</span>
+        </div>
+        <div class="form-group">
+          <label for="frutas-cantidad">Cantidad (kg)</label>
+          <input type="number" id="frutas-cantidad" [(ngModel)]="form.cantidad" name="cantidad" min="1" max="100" required>
+        </div>
+        <button type="submit" class="btn btn-submit" [disabled]="!frutasForm.valid">
+          🚀 Solicitar Presupuesto
+        </button>
+      </form>
+      @if (formSubmitted) {
+        <div class="success-msg">✅ ¡Solicitud enviada correctamente!</div>
+      }
+    </div>
+  }
+
+  @if (showCatalog) {
+    <div class="catalog-grid slide-in">
+      @for (fruta of frutas; track fruta.nombre) {
+        <div class="product-card">
+          <span class="card-emoji">{{ fruta.emoji }}</span>
+          <h4>{{ fruta.nombre }}</h4>
+          <p class="card-desc">{{ fruta.descripcion }}</p>
+          <span class="card-price">${{ fruta.precio }}/kg</span>
+        </div>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,64 @@
+<div class="component-container">
+  <div class="component-header">
+    <span class="header-emoji">🥦</span>
+    <h2>Verduras Frescas</h2>
+    <p class="subtitle">Verduras orgánicas directo del campo</p>
+  </div>
+
+  <div class="action-buttons">
+    <button class="btn btn-primary" (click)="toggleCatalog()">
+      {{ showCatalog ? '✕ Cerrar Catálogo' : '🛒 Ver Catálogo' }}
+    </button>
+    <button class="btn btn-secondary" (click)="toggleForm()">
+      {{ showForm ? '✕ Cerrar Formulario' : '📋 Solicitar Presupuesto' }}
+    </button>
+  </div>
+
+  @if (showForm) {
+    <div class="form-container slide-in">
+      <h3>📋 Solicitar Presupuesto de Verduras</h3>
+      <form (ngSubmit)="submitForm()" #verdurasForm="ngForm">
+        <div class="form-group">
+          <label for="verduras-nombre">Nombre completo</label>
+          <input type="text" id="verduras-nombre" [(ngModel)]="form.nombre" name="nombre" placeholder="Tu nombre..." required>
+        </div>
+        <div class="form-group">
+          <label for="verduras-email">Email</label>
+          <input type="email" id="verduras-email" [(ngModel)]="form.email" name="email" placeholder="tu@email.com" required>
+        </div>
+        <div class="form-group">
+          <label for="verduras-select">Verduras favoritas</label>
+          <select id="verduras-select" multiple (change)="onVerduraSelect($event)" required>
+            @for (verdura of verduras; track verdura.nombre) {
+              <option [value]="verdura.nombre">{{ verdura.emoji }} {{ verdura.nombre }}</option>
+            }
+          </select>
+          <span class="hint">Mantén Ctrl para seleccionar varias</span>
+        </div>
+        <div class="form-group">
+          <label for="verduras-cantidad">Cantidad (kg)</label>
+          <input type="number" id="verduras-cantidad" [(ngModel)]="form.cantidad" name="cantidad" min="1" max="100" required>
+        </div>
+        <button type="submit" class="btn btn-submit" [disabled]="!verdurasForm.valid">
+          🚀 Solicitar Presupuesto
+        </button>
+      </form>
+      @if (formSubmitted) {
+        <div class="success-msg">✅ ¡Solicitud enviada correctamente!</div>
+      }
+    </div>
+  }
+
+  @if (showCatalog) {
+    <div class="catalog-grid slide-in">
+      @for (verdura of verduras; track verdura.nombre) {
+        <div class="product-card">
+          <span class="card-emoji">{{ verdura.emoji }}</span>
+          <h4>{{ verdura.nombre }}</h4>
+          <p class="card-desc">{{ verdura.descripcion }}</p>
+          <span class="card-price">${{ verdura.precio }}/kg</span>
+        </div>
+      }
+    </div>
+  }
+</div>
